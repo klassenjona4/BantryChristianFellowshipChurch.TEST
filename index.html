@@ -584,8 +584,8 @@ body.admin-on .admin-pill{display:flex}
   go(start);
 
   /* ---------- ADMIN PANEL (data-driven) ---------- */
-  var ADMIN_PASS='bantry2026';
-  var adminUnlocked=false, pending=null, MEM={}, CURIMG='', EDIT_ID=null;
+  var ADMIN_PASS='bantry2025';            // change this to your own password
+  var adminUnlocked=false, pending=null, CURIMG='', EDIT_ID=null;
 
   var DEFAULT_EVENTS=[
     {id:'ev_sun',section:'upcoming',date:'Sun',sub:'Weekly',kicker:'Every Sunday',title:'Sunday Gathering',time:'11:00am',loc:'Tower Street, Bantry',desc:'Our weekly meeting \u2014 singing, prayer, Bible teaching and communion, followed by tea and coffee.',img:'',hint:'Inside the meeting room during Sunday worship.',example:false},
@@ -608,8 +608,8 @@ body.admin-on .admin-pill{display:flex}
     {id:'mn_comm',kicker:'In the community',title:'Community & Care',desc:"Reaching out with practical help to those who are hurting, supporting local charitable work, and loving our neighbours in Jesus' name.",img:'',hint:'Practical care in the community \u2014 helping a neighbour.',example:true}
   ];
 
-  function loadArr(k,def){try{var v=localStorage.getItem(k);if(v===null){localStorage.setItem(k,JSON.stringify(def));return JSON.parse(JSON.stringify(def));}return JSON.parse(v);}catch(e){if(MEM[k]===undefined)MEM[k]=JSON.parse(JSON.stringify(def));return MEM[k];}}
-  function persist(k,a){try{localStorage.setItem(k,JSON.stringify(a));}catch(e){MEM[k]=a;}}
+  function loadArr(k,def){return JSON.parse(JSON.stringify(def));} /* demo: always start from seed defaults; ignore any saved data */
+  function persist(k,a){} /* demo: changes are session-only and vanish on refresh */
   var EVENTS=loadArr('bcf_events_v2',DEFAULT_EVENTS), MINS=loadArr('bcf_ministries_v2',DEFAULT_MINS);
 
   var overlay=document.getElementById('overlay'), modal=document.getElementById('modal');
